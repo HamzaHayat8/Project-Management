@@ -1,6 +1,20 @@
 import Project from "../models/projects.js";
 import Task from "../models/tasks.js";
 
+// Get Tasks by Project ID
+export const getTasksByProjectId = async (req, res) => {
+  try {
+    const projectId = req.params.projectId;
+    // console.log("projectID", projectId);
+    const tasks = await Task.find({ projectId }).populate("assigneeId");
+    console.log("tasks", tasks);
+    res.status(200).json(tasks);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+};
+
 // Create Tasks
 export const createTask = async (req, res) => {
   try {

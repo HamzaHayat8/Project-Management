@@ -16,7 +16,6 @@ import {
 } from "recharts";
 
 function Analytics({ tasks = [], project = {}, work = [] }) {
-  
   const [alltasks, setAlltasks] = useState({
     total: 0,
     completed: 0,

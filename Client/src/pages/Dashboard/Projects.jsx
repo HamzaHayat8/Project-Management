@@ -2,11 +2,11 @@ import CreateProjectDialog from "@/components/Dashboard/CreateProject";
 import ProjectCards from "@/components/Dashboard/ProjectCards";
 import { useGetProjectsByWorkspaceQuery } from "@/features/services/createproject";
 import { FolderOpenIcon, Search } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 
 function Projects() {
-  const [inputValue, setInputValue] = React.useState("");
+  const [inputValue, setInputValue] = useState("");
   const [filters, setFilters] = useState({
     status: "ALL",
     priority: "ALL",
@@ -14,12 +14,37 @@ function Projects() {
 
   const { currentWorkspace } = useSelector((state) => state.workspace);
 
-  const { data: projectss = [], isLoading } = useGetProjectsByWorkspaceQuery(
+  const { data: projectsData = [], isLoading } = useGetProjectsByWorkspaceQuery(
     currentWorkspace?._id,
     {
       skip: !currentWorkspace?._id,
     }
   );
+
+  // ✅ FILTER PROJECTS (NO LOCAL STATE)
+  const projects = useMemo(() => {
+    let filtered = projectsData;
+
+    if (filters.status !== "ALL") {
+      filtered = filtered.filter(
+        (project) => project.status === filters.status
+      );
+    }
+
+    if (filters.priority !== "ALL") {
+      filtered = filtered.filter(
+        (project) => project.priority === filters.priority
+      );
+    }
+
+    if (inputValue) {
+      filtered = filtered.filter((project) =>
+        project.name.toLowerCase().includes(inputValue.toLowerCase())
+      );
+    }
+
+    return filtered;
+  }, [projectsData, filters, inputValue]);
 
   if (isLoading) {
     return (
@@ -27,38 +52,9 @@ function Projects() {
     );
   }
 
-  const [projects, setProjects] = React.useState(projectss);
-
-  const filterdata = () => {
-    let filteredProjects = currentWorkspace?.projects || [];
-
-    if (filters.status !== "ALL") {
-      filteredProjects = filteredProjects.filter(
-        (p) => p.status === filters.status
-      );
-    }
-
-    if (filters.priority !== "ALL") {
-      filteredProjects = filteredProjects.filter(
-        (p) => p.priority === filters.priority
-      );
-    }
-
-    if (inputValue !== "") {
-      filteredProjects = filteredProjects.filter((p) =>
-        p.name.toLowerCase().includes(inputValue.toLowerCase())
-      );
-    }
-
-    setProjects(filteredProjects);
-  };
-
-  useEffect(() => {
-    filterdata();
-  }, [filters, inputValue]);
-
   return (
     <div>
+      {/* HEADER */}
       <div className="flex p-1 justify-between items-center">
         <div>
           <h1 className="font-bold text-2xl">Projects</h1>
@@ -68,22 +64,23 @@ function Projects() {
         </div>
         <CreateProjectDialog currentWorkspace={currentWorkspace} />
       </div>
-      <div className="flex items-center gap-3 mt-3 ">
-        <div className="flex items-center  text-sm bg-white h-9 border pl-2 rounded border-gray-500/30 w-1/3 max-w-md">
+
+      {/* FILTERS */}
+      <div className="flex items-center gap-3 mt-3">
+        <div className="flex items-center text-sm bg-white h-9 border pl-2 rounded border-gray-500/30 w-1/3 max-w-md">
           <Search className="text-[#D1D5DC]" />
           <input
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             className="px-2 w-full h-full outline-none text-gray-500 bg-transparent"
-            type="email"
-            placeholder="Search project and tasks..."
+            placeholder="Search projects..."
           />
         </div>
-        {/*  */}
+
         <select
           value={filters.status}
           onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-          className="px-3 py-2 rounded border border-gray-300 dark:border-zinc-700 text-gray-900 dark:text-white text-sm"
+          className="px-3 py-2 rounded border border-gray-300 text-sm"
         >
           <option value="ALL">All Status</option>
           <option value="ACTIVE">Active</option>
@@ -92,11 +89,11 @@ function Projects() {
           <option value="ON_HOLD">On Hold</option>
           <option value="CANCELLED">Cancelled</option>
         </select>
-        {/*  */}
+
         <select
           value={filters.priority}
           onChange={(e) => setFilters({ ...filters, priority: e.target.value })}
-          className="px-3 py-2 rounded border border-gray-300 dark:border-zinc-700 text-gray-900 dark:text-white text-sm"
+          className="px-3 py-2 rounded border border-gray-300 text-sm"
         >
           <option value="ALL">All Priority</option>
           <option value="HIGH">High</option>
@@ -105,13 +102,14 @@ function Projects() {
         </select>
       </div>
 
+      {/* PROJECT LIST */}
       {projects.length === 0 ? (
-        <div className="w-full flex flex-col items-center justify-center   mt-2 h-85">
+        <div className="w-full flex flex-col items-center justify-center mt-10">
           <span className="p-4 bg-gray-300 rounded-full">
             <FolderOpenIcon className="text-gray-600" size={62} />
           </span>
-          <p className="t mt-1 mb-3">No projects yet</p>
-          <p className="text-gray-500 mt-1 mb-3">
+          <p className="mt-2">No projects yet</p>
+          <p className="text-gray-500 mt-1">
             Create your first project to get started
           </p>
           <CreateProjectDialog currentWorkspace={currentWorkspace} />

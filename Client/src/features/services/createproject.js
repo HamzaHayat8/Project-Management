@@ -17,7 +17,7 @@ export const projectApi = createApi({
         method: "POST",
         body: data,
       }),
-      invalidatesTags: ["Project"], 
+      invalidatesTags: ["Project"],
     }),
 
     getProjectsByWorkspace: builder.query({

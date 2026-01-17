@@ -6,9 +6,9 @@ import {
   Square,
   Zap,
 } from "lucide-react";
-import React, { useEffect } from "react";
+import { useEffect, useState } from "react";
 
-function Tasktable({ project }) {
+const TaskTable = ({ tasked }) => {
   const Priority = {
     HIGH: "bg-green-200 text-green-800",
     MEDIUM: "bg-blue-200 text-blue-800",
@@ -19,23 +19,18 @@ function Tasktable({ project }) {
     BUG: { icon: Bug, color: "text-red-600" },
     FEATURE: { icon: Zap, color: "text-blue-600" },
     TASK: { icon: Square, color: "text-green-600" },
-    IMPROVEMENT: {
-      icon: GitCommit,
-      color: "text-purple-600",
-    },
+    IMPROVEMENT: { icon: GitCommit, color: "text-purple-600" },
     OTHER: { icon: MessageSquare, color: "text-amber-600" },
   };
 
-  const [tasks, setTasks] = React.useState({
+  const [tasks, setTasks] = useState({
     status: "ALL",
     type: "ALL",
     priority: "ALL",
     assignee: "ALL",
   });
 
-  const [projectes, setProjects] = React.useState([]);
-
-  console.log("projectes", projectes);
+  const [projectes, setProjects] = useState([]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -43,7 +38,7 @@ function Tasktable({ project }) {
   };
 
   useEffect(() => {
-    let projects = project?.tasks || [];
+    let projects = tasked || [];
 
     if (tasks.status !== "ALL") {
       projects = projects.filter((p) => p.status === tasks.status);
@@ -62,7 +57,7 @@ function Tasktable({ project }) {
     }
 
     setProjects(projects);
-  }, [tasks, project]);
+  }, [tasks, tasked]);
 
   return (
     <div>
@@ -108,7 +103,7 @@ function Tasktable({ project }) {
           className="w-full px-3 py-1 rounded dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 mt-1 text-zinc-900 dark:text-zinc-200 text-sm"
         >
           <option value="ALL">All Assignee</option>
-          {project?.tasks?.map((t) => (
+          {tasked.map((t) => (
             <option key={t.id} value={t.assigneeId?.name}>
               {t.assigneeId?.name}
             </option>
@@ -185,6 +180,6 @@ function Tasktable({ project }) {
       </div>
     </div>
   );
-}
+};
 
-export default Tasktable;
+export default TaskTable;

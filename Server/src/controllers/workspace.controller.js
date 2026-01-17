@@ -58,14 +58,6 @@ export const getWorkSpace = async (req, res) => {
     const workspaces = await Workspace.find({ ownerId: userId })
       .populate({
         path: "projects",
-        populate: {
-          path: "tasks",
-          populate: {
-            path: "assigneeId",
-            model: "User",
-            select: "name email image _id",
-          },
-        },
       })
       .populate({
         path: "members",

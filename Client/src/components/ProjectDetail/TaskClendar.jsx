@@ -33,6 +33,8 @@ const priorityBorders = {
 };
 
 const ProjectCalendar = ({ tasks }) => {
+  console.log("eeee222", tasks);
+
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [currentMonth, setCurrentMonth] = useState(new Date());
 
