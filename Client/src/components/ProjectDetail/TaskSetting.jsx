@@ -1,6 +1,10 @@
+import { useUpdateProjectMutation } from "@/features/services/createproject";
 import React from "react";
+import { toast } from "react-toastify";
 
 function TaskSetting({ project }) {
+  const [updateProject] = useUpdateProjectMutation();
+
   const [data, setData] = React.useState({
     name: project?.name,
     description: project?.description,
@@ -8,10 +12,18 @@ function TaskSetting({ project }) {
     priority: project?.priority,
     start_date: new Date(project?.start_date).toISOString().split("T")[0],
     end_date: new Date(project?.end_date).toISOString().split("T")[0],
-    progress: project?.progress,
+    progress: project?.progress || 0,
   });
 
-  // const [range, setRange] = React.useState(0);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await updateProject({ projectId: project._id, data }).unwrap();
+      toast.success("Project updated successfully", { autoClose: 2000 });
+    } catch (err) {
+      console.error("Update project failed:", err);
+    }
+  };
 
   return (
     <div className=" flex justify-between">
@@ -112,6 +124,12 @@ function TaskSetting({ project }) {
               className="w-full  rounded  border border-zinc-300  mt-1 text-zinc-900  text-sm"
             />
           </div>
+          <button
+            onClick={handleSubmit}
+            className="bg-blue-500 py-2 px-3 w-full rounded-sm text-white"
+          >
+            Update
+          </button>
         </form>
       </div>
       <div className="bg-green-500 w-1/3 px-4 pt-2 border h-71">

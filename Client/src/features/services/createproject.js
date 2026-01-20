@@ -19,6 +19,15 @@ export const projectApi = createApi({
       }),
       invalidatesTags: ["Project"],
     }),
+    // UPDATE PROJECT
+    updateProject: builder.mutation({
+      query: ({ projectId, data }) => ({
+        url: `/update/${projectId}`,
+        method: "PUT",
+        body: data,
+      }),
+      invalidatesTags: ["Project"],
+    }),
 
     getProjectsByWorkspace: builder.query({
       query: (workspaceId) => `/getProjects/${workspaceId}`,
@@ -27,5 +36,8 @@ export const projectApi = createApi({
   }),
 });
 
-export const { useCreateProjectMutation, useGetProjectsByWorkspaceQuery } =
-  projectApi;
+export const {
+  useCreateProjectMutation,
+  useGetProjectsByWorkspaceQuery,
+  useUpdateProjectMutation,
+} = projectApi;

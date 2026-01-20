@@ -31,7 +31,7 @@ function Dashboard() {
         <CreateProjectDialog currentWorkspace={currentWorkspace} />
       </div>
 
-      <Cards projects={projects} />
+      <Cards projects={projects} user={user} />
 
       {isLoading ? (
         <p className="mt-4 text-sm text-gray-500">Loading projects...</p>
@@ -45,7 +45,7 @@ function Dashboard() {
             <Recent_Activity projects={projects} />
           </div>
 
-          <TasksSummary projects={projects} />
+          <TasksSummary projects={projects} user={user} />
         </div>
       )}
     </div>

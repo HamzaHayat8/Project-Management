@@ -71,7 +71,7 @@ function ProjectsDetail() {
         </div>
         <TaskForm work={members} id={id} />
       </div>
-      <TaskCard project={project} work={members} />
+      <TaskCard tasked={tasked} work={members} />
 
       <Tabs defaultValue="tasks" className=" mt-2">
         <TabsList>
@@ -95,11 +95,11 @@ function ProjectsDetail() {
           <ProjectCalendar tasks={tasked} />
         </TabsContent>
         <TabsContent value="analytics">
-          <Analytics tasks={tasked} project={project} work={members} />
+          <Analytics tasks={tasked} work={members} />
         </TabsContent>
-        {/* <TabsContent value="settings">
+        <TabsContent value="settings">
           <TaskSetting project={project} />
-        </TabsContent> */}
+        </TabsContent>
       </Tabs>
     </div>
   );

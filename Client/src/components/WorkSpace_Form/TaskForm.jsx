@@ -12,7 +12,6 @@ import { useCreateTaskMutation } from "../../features/services/createtasks";
 import { toast } from "react-toastify";
 
 const TaskForm = ({ id: projectId, work }) => {
-  console.log("member", work);
 
   const [createTask] = useCreateTaskMutation();
 

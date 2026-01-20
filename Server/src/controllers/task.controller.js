@@ -5,9 +5,7 @@ import Task from "../models/tasks.js";
 export const getTasksByProjectId = async (req, res) => {
   try {
     const projectId = req.params.projectId;
-    // console.log("projectID", projectId);
     const tasks = await Task.find({ projectId }).populate("assigneeId");
-    console.log("tasks", tasks);
     res.status(200).json(tasks);
   } catch (error) {
     console.error(error);
@@ -50,6 +48,24 @@ export const createTask = async (req, res) => {
       message: "Task created successfully",
       task,
     });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+};
+
+// update Task
+export const updateTask = async (req, res) => {
+  const { taskId, status } = req.body;
+  try {
+    const updatedTask = await Task.findByIdAndUpdate(
+      taskId,
+      { status },
+      {
+        new: true,
+      }
+    );
+    res.status(200).json(updatedTask);
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Internal server error" });

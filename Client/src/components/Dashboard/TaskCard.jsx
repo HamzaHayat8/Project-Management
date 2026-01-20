@@ -1,7 +1,7 @@
 import { Zap } from "lucide-react";
 import React, { useEffect } from "react";
 
-function TaskCard({ project, work }) {
+function TaskCard({ tasked, work }) {
   const [tasks, setTasks] = React.useState({
     total: 0,
     completed: 0,
@@ -10,17 +10,15 @@ function TaskCard({ project, work }) {
   });
 
   useEffect(() => {
-    if (project) {
+    if (tasked) {
       setTasks({
-        total: project?.tasks?.length,
-        completed: project?.tasks?.filter((t) => t.status === "COMPLETED")
-          .length,
-        inProgress: project?.tasks?.filter((t) => t.status === "IN_PROGRESS")
-          .length,
+        total: tasked?.length,
+        completed: tasked?.filter((t) => t.status === "DONE").length,
+        inProgress: tasked?.filter((t) => t.status === "IN_PROGRESS").length,
         teamMembers: work?.length,
       });
     }
-  }, [project, work]);
+  }, [tasked, work]);
 
   const data = [
     {

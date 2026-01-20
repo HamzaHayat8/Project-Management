@@ -5,17 +5,16 @@ import {
   UsersIcon,
 } from "lucide-react";
 import React, { useEffect } from "react";
-import { dummyUsers } from "../../assets/assets";
 import { isBefore } from "date-fns";
+import { ta } from "zod/v4/locales";
 
-function Cards({ projects }) {
+function Cards({ projects, user }) {
   const [card, setCard] = React.useState({
     totalProjects: 0,
     completedProjects: 0,
     myTasks: 0,
     overdue: 0,
   });
-
 
   useEffect(() => {
     if (projects) {
@@ -28,9 +27,7 @@ function Cards({ projects }) {
           .length,
         myTasks: projects.reduce(
           (acc, project) =>
-            acc +
-            project.tasks.filter((t) => t.assigneeId === dummyUsers[0].id)
-              .length,
+            acc + project.tasks.filter((t) => t.assigneeId === user._id).length,
           0
         ),
         overdue: projects.reduce(

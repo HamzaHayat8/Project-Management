@@ -49,3 +49,47 @@ export const getProjects = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
+
+// update project
+export const updateProject = async (req, res) => {
+  try {
+    const projectId = req.params.projectId;
+    const {
+      name,
+      description,
+      priority,
+      status,
+      start_date,
+      end_date,
+      progress,
+    } = req.body;
+
+    if (!projectId) {
+      return res.status(400).json({ message: "Project will not found" });
+    }
+
+    const updatedProject = await Project.findByIdAndUpdate(
+      projectId,
+      {
+        name,
+        description,
+        priority,
+        status,
+        start_date,
+        end_date,
+        progress,
+      },
+      { new: true },
+    );
+
+    res.status(200).json(
+      {
+        message: "Project updated successfully",
+        project: updatedProject,
+      },
+      { new: true },
+    );
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};

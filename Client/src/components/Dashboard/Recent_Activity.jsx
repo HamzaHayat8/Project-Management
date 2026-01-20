@@ -24,7 +24,7 @@ function Recent_Activity({ projects }) {
 
   const StatusColor = {
     IN_PROGRESS: "bg-yellow-200 text-yellow-800",
-    COMPLETED: "bg-green-200 text-green-800",
+    DONE: "bg-green-200 text-green-800",
     CANCELLED: "bg-red-200 text-red-800",
     ON_HOLD: "bg-amber-200 text-amber-800",
   };

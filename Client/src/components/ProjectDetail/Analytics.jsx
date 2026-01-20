@@ -15,7 +15,7 @@ import {
   Legend,
 } from "recharts";
 
-function Analytics({ tasks = [], project = {}, work = [] }) {
+function Analytics({ tasks = [], work = [] }) {
   const [alltasks, setAlltasks] = useState({
     total: 0,
     completed: 0,
@@ -26,18 +26,14 @@ function Analytics({ tasks = [], project = {}, work = [] }) {
   });
 
   useEffect(() => {
-    if (project?.tasks?.length) {
-      const total = project.tasks.length;
+    if (tasks?.length) {
+      const total = tasks.length;
 
-      const completed = project.tasks.filter(
-        (t) => t.status === "COMPLETED"
-      ).length;
+      const completed = tasks.filter((t) => t.status === "DONE").length;
 
-      const inProgress = project.tasks.filter(
-        (t) => t.status === "IN_PROGRESS"
-      ).length;
+      const inProgress = tasks.filter((t) => t.status === "IN_PROGRESS").length;
 
-      const overdue = project.tasks.filter(
+      const overdue = tasks.filter(
         (t) =>
           isBefore(startOfDay(new Date(t.due_date)), startOfDay(new Date())) &&
           t.status !== "COMPLETED"
@@ -45,6 +41,8 @@ function Analytics({ tasks = [], project = {}, work = [] }) {
 
       const completionRate =
         total > 0 ? Math.round((completed / total) * 100) : 0;
+
+      console.log("completionRate", completionRate);
 
       setAlltasks({
         total,
@@ -55,7 +53,7 @@ function Analytics({ tasks = [], project = {}, work = [] }) {
         teamMembers: work.length,
       });
     }
-  }, [project, tasks, work]);
+  }, [tasks, work]);
 
   const taskCards = [
     {

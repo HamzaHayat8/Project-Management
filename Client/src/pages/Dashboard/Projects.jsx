@@ -18,7 +18,7 @@ function Projects() {
     currentWorkspace?._id,
     {
       skip: !currentWorkspace?._id,
-    }
+    },
   );
 
   // ✅ FILTER PROJECTS (NO LOCAL STATE)
@@ -27,19 +27,19 @@ function Projects() {
 
     if (filters.status !== "ALL") {
       filtered = filtered.filter(
-        (project) => project.status === filters.status
+        (project) => project.status === filters.status,
       );
     }
 
     if (filters.priority !== "ALL") {
       filtered = filtered.filter(
-        (project) => project.priority === filters.priority
+        (project) => project.priority === filters.priority,
       );
     }
 
     if (inputValue) {
       filtered = filtered.filter((project) =>
-        project.name.toLowerCase().includes(inputValue.toLowerCase())
+        project.name.toLowerCase().includes(inputValue.toLowerCase()),
       );
     }
 

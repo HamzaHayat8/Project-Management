@@ -1,13 +1,11 @@
 import { isBefore, startOfDay } from "date-fns";
 import { AlertTriangle, Clock, User } from "lucide-react";
 import React, { useEffect } from "react";
-import { useSelector } from "react-redux";
 
-function TasksSummary({ projects }) {
+function TasksSummary({ projects, user }) {
   const [tasks, setTasks] = React.useState([]);
 
-  const { user } = useSelector((state) => state.auth);
-  // console.log("eeeee", user);
+  // console.log("taskstasks", tasks);
 
   useEffect(() => {
     if (projects) {
@@ -16,12 +14,11 @@ function TasksSummary({ projects }) {
     }
   }, [projects]);
 
-  const getTask = tasks.filter((t) => t.assigneeId?._id === user._id);
+  const getTask = tasks.filter((t) => t.assigneeId === user._id);
   const progress = getTask.filter((t) => t.status === "IN_PROGRESS");
   const overdue = getTask.filter((t) =>
     isBefore(startOfDay(new Date(t.due_date)), startOfDay(new Date()))
   );
-
 
   const data = [
     {

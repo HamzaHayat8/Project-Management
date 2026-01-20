@@ -11,7 +11,6 @@ function Team() {
   const members = currentWorkspace?.members || [];
   const projects = currentWorkspace?.projects || [];
 
-  console.log("members", members);
 
   const totalTasks = projects.reduce(
     (acc, p) => acc + (p.tasks?.length || 0),
@@ -22,7 +21,6 @@ function Team() {
     return m?.name.toLowerCase().includes(inputValue.toLowerCase());
   });
 
-  console.log("filteredMembers", filteredMembers);
 
   const data = [
     {

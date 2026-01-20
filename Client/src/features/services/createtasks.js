@@ -20,9 +20,21 @@ export const taskApi = createApi({
         method: "POST",
         body,
       }),
-      invalidatesTags: ["Tasks"], // 🔥 KEY LINE
+      invalidatesTags: ["Tasks"],
+    }),
+    updateTask: builder.mutation({
+      query: (body) => ({
+        url: `/update`,
+        method: "PUT",
+        body,
+      }),
+      invalidatesTags: ["Tasks"],
     }),
   }),
 });
 
-export const { useCreateTaskMutation, useGetTasksQuery } = taskApi;
+export const {
+  useCreateTaskMutation,
+  useGetTasksQuery,
+  useUpdateTaskMutation,
+} = taskApi;

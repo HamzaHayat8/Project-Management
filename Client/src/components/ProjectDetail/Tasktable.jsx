@@ -1,3 +1,4 @@
+import { useUpdateTaskMutation } from "@/features/services/createtasks";
 import {
   Bug,
   Calendar,
@@ -7,8 +8,13 @@ import {
   Zap,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 
 const TaskTable = ({ tasked }) => {
+  const [editingTaskId, setEditingTaskId] = useState(null);
+
+  const [updateTask] = useUpdateTaskMutation();
+
   const Priority = {
     HIGH: "bg-green-200 text-green-800",
     MEDIUM: "bg-blue-200 text-blue-800",
@@ -58,6 +64,14 @@ const TaskTable = ({ tasked }) => {
 
     setProjects(projects);
   }, [tasks, tasked]);
+
+  const handleStatusUpdate = async (taskId, newStatus) => {
+    await updateTask({ taskId, status: newStatus });
+    toast.success(`Status is  ${newStatus.replace("_", " ")}`, {
+      autoClose: 2000,
+    });
+    setEditingTaskId(null);
+  };
 
   return (
     <div>
@@ -151,7 +165,32 @@ const TaskTable = ({ tasked }) => {
                     {task.priority}
                   </span>
                 </td>
-                <td className="py-4">{task.status?.replace("_", " ")}</td>
+                {/*  */}
+                <td className="py-4">
+                  {editingTaskId === task._id ? (
+                    <select
+                      defaultValue={task.status}
+                      onChange={(e) =>
+                        handleStatusUpdate(task._id, e.target.value)
+                      }
+                      className="border-0 text-sm"
+                      autoFocus
+                      onBlur={() => setEditingTaskId(null)}
+                    >
+                      <option value="TODO">To Do</option>
+                      <option value="IN_PROGRESS">In Progress</option>
+                      <option value="DONE">Completed</option>
+                    </select>
+                  ) : (
+                    <span
+                      onClick={() => setEditingTaskId(task._id)}
+                      className="cursor-pointer hover:underline"
+                    >
+                      {task.status.replace("_", " ")}
+                    </span>
+                  )}
+                </td>
+                {/*  */}
                 <td className="py-1">
                   <div className="flex items-center gap-1">
                     <img
